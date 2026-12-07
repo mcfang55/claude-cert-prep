@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAO-F 備考筆記 — Claude Certified Associate, Foundations</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../index.html">← Claude Cert Prep</a><span style="color:var(--muted);font-size:13px">CCAO-F</span></div></header>
+<div class="wrap">
+<h1>CCAO-F · Claude Certified Associate, Foundations</h1>
+<div class="summary"><b>考試速覽：</b>70題（60計分＋10不計分不公開）／120分鐘／量尺720/1000過關／$99／Pearson VUE 監考／考判斷力不考背誦，官方明講不考 pricing、context window 大小這類硬數字。</div>
+
+<nav class="toc">
+<h2>目錄</h2>
+<ol>
+  <li><a href="#plan">四週學習計畫</a></li>
+  <li><a href="#d1">Domain 1 · Output Evaluation and Quality Control（20%）</a></li>
+  <li><a href="#d2">Domain 2 · Workflow Design and Integration（18%）</a></li>
+  <li><a href="#d3">Domain 3 · Responsible Use, Data Protection, and Governance（17%）</a></li>
+  <li><a href="#d4">Domain 4 · Task Definition and Prompting（15%）</a></li>
+  <li><a href="#d5">Domain 5 · Capability, Model, and Context Selection（15%）</a></li>
+  <li><a href="#d6">Domain 6 · Configuration and Knowledge Management（15%）</a></li>
+</ol>
+</nav>
+
+<h2 class="domain" id="plan" style="border-top:none">四週學習計畫</h2>
+<table class="progress-table">
+<tr><th>週</th><th>任務</th><th>對應領域</th></tr>
+<tr><td>Week 1</td><td>先修課（Claude 101 / AI Fluency / AI Capabilities） + Claude Platform &amp; Model Foundations 課程</td><td>Domain 5</td></tr>
+<tr><td>Week 2</td><td>Prompting &amp; Task Execution + Configuration &amp; Knowledge Management 課程，動手建一個真的 Project</td><td>Domain 4, 6</td></tr>
+<tr><td>Week 3</td><td>Evaluating &amp; Validating Claude's Output（最重）+ Workflow Integration &amp; Solution Design</td><td>Domain 1, 2</td></tr>
+<tr><td>Week 4</td><td>Governance, Risk &amp; Responsible Use + 全領域混合模擬考 + 報名</td><td>Domain 3</td></tr>
+</table>
+
+<h2 class="domain" id="d1">Domain 1 · Output Evaluation and Quality Control <span class="weight">20%</span></h2>
+<div class="summary"><b>重點摘要：</b>這是全場最重的領域。核心是「你敢不敢為這份輸出背書」——判斷準確度與完整性、抓 hallucination、抓偏誤、知道什麼時候一定要人工複核、依受眾選對呈現格式（artifact／內文／結構化資料）。</div>
+<details class="detail"><summary>📖 細節展開：怎麼評估輸出</summary>
+<ul>
+<li><b>準確度檢查：</b>對照原始來源／你自己的專業知識／可驗證事實，不要因為語氣自信就相信。</li>
+<li><b>完整性檢查：</b>有沒有漏掉你要求的某個部分？Claude 有時會跳過複雜多步驟指令中的一步。</li>
+<li><b>Hallucination 類型：</b>捏造引用/數據、過度自信的推論、把「合理但沒驗證」講成「事實」。對策：要求附來源、要求標示不確定的地方、拆成可驗證的小單位。</li>
+<li><b>偏誤：</b>訓練資料偏誤（立場、文化假設）、prompt 誘導的偏誤（你問法本身帶有預設立場）。</li>
+<li><b>何時需要人工複核：</b>高風險決策（法律/財務/醫療/人事）、對外發布的內容、涉及個資或合規的內容、數字計算類輸出。低風險草稿類可以降低複核強度。</li>
+<li><b>格式選擇：</b>Artifact 適合要重複編輯/長文件/程式碼；內文適合簡短對話式回覆；結構化資料（表格/JSON）適合要餵給下游系統或需要逐項核對的內容。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目會給你一份「看起來很完美」的輸出，考的是你能不能在沒有外部線索提示「這有問題」的情況下，自己抓出細節錯誤或過度推論，而不是等題目明示。</div>
+
+<div class="quiz">
+<p class="q">情境測驗：你請 Claude 針對一份客戶合約草稿做風險摘要，輸出條理清晰、語氣自信，列出5項風險並附上「依據合約第X條」。你下一步該做什麼？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>逐條對照合約原文，確認「第X條」真的存在且內容吻合，而不是因為輸出格式整齐、語氣自信就直接採用。這是典型的引用型 hallucination 風險場景——條款編號和內容是最容易被捏造或張冠李戴的細節。高風險（法律文件）屬於一定要人工複核的類別。</p>
+</details>
+</div>
+
+<div class="notes">
+<label>📝 我的筆記 — Domain 1</label>
+<textarea data-note-id="d1" placeholder="寫下你看完 Evaluating & Validating 課程後的理解、疑問、自己的案例..."></textarea>
+<div class="saved"></div>
+</div>
+
+<h2 class="domain" id="d2">Domain 2 · Workflow Design and Integration <span class="weight">18%</span></h2>
+<div class="summary"><b>重點摘要：</b>從「我自己用 Claude」升級到「我們的流程用 Claude」。核心判斷：哪些步驟該交給 Claude、哪些該留給人；怎麼用 Claude 做需求分析/研究/規劃；怎麼跟 stakeholder 誠實講清楚價值和限制，而不是過度承諾。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>流程重新設計 vs 加裝 AI：</b>單純把人工步驟替換成「問 Claude」通常效益有限；真正的整合是重新設計流程順序，讓 Claude 處理的部分和人的判斷節點重新分工。</li>
+<li><b>委派判斷：</b>重複性高、規則明確、可驗證的任務適合交給 Claude；需要組織內部不公開資訊、高風險判斷、關係導向（談判/安撫客戶情緒）的任務要留給人，或是人機協作。</li>
+<li><b>解決方案設計：</b>用 Claude 做需求訪談摘要、方案比較、草擬規格文件、模擬邊角案例（edge case）。</li>
+<li><b>跟 stakeholder 溝通：</b>講清楚 Claude 不是「自動化魔法」，要誠實說明它的限制（會犯錯、需要複核、不是即時資料）、量化的價值（省了多少時間/提升了哪個環節的品質），避免誇大。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目常給一個「把現有人工步驟直接套AI」的方案 vs 一個「重新設計流程分工」的方案，兩個都看起來可行，但正確答案通常是後者——純粹替換很少是最佳整合。</div>
+
+<div class="quiz">
+<p class="q">情境測驗：你的團隊想把客服Email分類流程交給Claude。有兩個提案：(A) Claude讀信件後直接回覆客戶；(B) Claude讀信件、分類、草擬回覆，由客服人員審核後發送。該選哪個，為什麼？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>(B)。客服回覆屬於對外溝通、可能涉及承諾/退款等決策，屬於需要人工複核的類別；直接讓Claude自動發送（A）在責任歸屬和錯誤風險上都有問題。(B) 保留了人在環（human-in-the-loop），同時仍大幅節省草擬的時間。</p>
+</details>
+</div>
+
+<div class="notes">
+<label>📝 我的筆記 — Domain 2</label>
+<textarea data-note-id="d2" placeholder="..."></textarea>
+<div class="saved"></div>
+</div>
+
+<h2 class="domain" id="d3">Domain 3 · Responsible Use, Data Protection, and Governance <span class="weight">17%</span></h2>
+<div class="summary"><b>重點摘要：</b>判斷什麼內容適合/不適合帶給Claude，資料敏感度與隱私，組織的AI治理政策，以及倫理考量。這塊考的是「界線感」。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>適當/不適當使用場景：</b>一般業務分析、草擬文件、研究輔助 → 適當。未經授權上傳客戶PII、商業機密外洩風險高的內容、繞過公司審核流程的決策 → 不適當或需先經過治理程序。</li>
+<li><b>資料敏感度：</b>個資（PII）、健康資料、財務資料、未公開的商業策略——上傳前要確認公司政策允許、是否需要去識別化。</li>
+<li><b>組織治理：</b>多數企業會有「可以用Claude做什麼／不能做什麼」的內部政策，考試期望你知道要去查核、遵循，而不是自己判斷就上傳。</li>
+<li><b>倫理：</b>不能用Claude來規避公司審核、造假、代替需要人類當責的決策（例如人事考核的最終決定）。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目會包裝成「這樣做效率很高」的情境，誘使你選效率最高的選項,但正解往往是先確認治理政策/資料分類，而不是先衝效率。</div>
+
+<div class="quiz">
+<p class="q">情境測驗：你想把客戶的完整財務對帳單上傳到Claude.ai，請它幫你抓異常。這樣做之前你該確認什麼？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>先確認公司的資料治理政策是否允許把含客戶財務個資的文件上傳到外部AI工具，以及是否需要先去識別化/遮罩敏感欄位，或是否必須使用公司核准的企業版方案（例如有資料零保留/合約保障的方案）而非一般消費版。效率不是第一順位。</p>
+</details>
+</div>
+
+<div class="notes">
+<label>📝 我的筆記 — Domain 3</label>
+<textarea data-note-id="d3" placeholder="..."></textarea>
+<div class="saved"></div>
+</div>
+
+<h2 class="domain" id="d4">Domain 4 · Task Definition and Prompting <span class="weight">15%</span></h2>
+<div class="summary"><b>重點摘要：</b>把prompt寫作當成一套可重複的溝通框架：角色/任務/context/格式/限制，拆解複雜請求，診斷「為什麼這個prompt效果不好」並知道怎麼修。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>結構化prompt框架：</b>角色設定（讓Claude知道以什麼身分回答）、明確任務、提供足夠context、指定輸出格式、列出限制條件（字數/語氣/禁止事項）。</li>
+<li><b>任務拆解：</b>複雜請求先拆成子任務再逐一下指令，或用一個prompt明確列出多步驟順序，避免Claude漏步驟。</li>
+<li><b>Prompt診斷四病因（原Troubleshooting併入此領域）：</b>①缺context（它不知道你公司的特殊情況）②指令模糊（沒講清楚要什麼格式/範圍）③缺限制條件（沒設字數/語氣框架導致跑偏）④策略錯誤（這任務根本該用別的模式，例如該用Research而不是單輪對話）。</li>
+<li><b>依任務類型調整：</b>分析類要給資料和評估標準；研究類要講清楚範圍和資料時效要求；草擬類要給範例和語氣；腦力激盪類要先設定數量和篩選標準。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目給一個效果不好的輸出，選項裡會混「改prompt措辭」跟「換模型/換功能」兩種解法——要先判斷病因是prompt本身的問題還是工具選擇的問題，再選對症的解法。</div>
+
+<div class="quiz">
+<p class="q">情境測驗：你請Claude「幫我寫一份產品介紹」，結果輸出長度、語氣、重點都跟你想要的差很多。下次你該怎麼修正prompt？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>診斷病因：這個案例缺的是context（目標受眾是誰）、格式限制（字數/語氣/結構）。修正方式是在prompt中補上：目標讀者、期望字數、語氣（正式/親切）、必須包含的重點項目，而不是重新下一個同樣模糊的指令或換模型。</p>
+</details>
+</div>
+
+<div class="notes">
+<label>📝 我的筆記 — Domain 4</label>
+<textarea data-note-id="d4" placeholder="..."></textarea>
+<div class="saved"></div>
+</div>
+
+<h2 class="domain" id="d5">Domain 5 · Capability, Model, and Context Selection <span class="weight">15%</span></h2>
+<div class="summary"><b>重點摘要：</b>開始寫prompt之前要先做對的四個決定：進入點（entry point）、功能（features）、模型、context管理。這四個決定了整段session的品質上限。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>Entry point：</b>一般對話用Chat；需要持久化instructions/知識庫的重複性工作用Project；需要查找即時/外部資訊用Research；要產出可編輯的長文件/程式碼用Artifacts。</li>
+<li><b>功能選擇：</b>Projects（長期任務記憶）、Artifacts（可編輯輸出）、Memory（跨對話延續）、Skills（特定專業能力包）、Code Execution（需要精確計算/資料處理時比純文字推理可靠）。</li>
+<li><b>模型選擇的trade-off：</b>速度/成本 vs 品質/推理深度——簡單重複性任務選輕量模型，複雜推理/高風險任務選進階模型。考試不考具體型號代號或定價數字，考的是「這個情境該往哪個方向選」的判斷。</li>
+<li><b>Context管理：</b>知道什麼時候該開新對話（context混雜導致輸出品質下降、任務性質改變）、什麼時候該做摘要再延續、什麼時候該把資訊persist到Project/Memory而不是每次重講一遍。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目可能會給你一個「硬數字」的選項（像是具體context window大小）當誘餌——官方說不考這些，正確答案通常是基於情境判斷，不是記住數字。</div>
+
+<div class="quiz">
+<p class="q">情境測驗：你每週都要用同樣的公司品牌語氣、同樣幾份參考文件，幫忙寫不同主題的社群貼文。你該用Chat還是Project？為什麼？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>Project。因為這是重複性任務，需要持久化的instructions（品牌語氣規則）和固定的知識來源（參考文件），設定一次之後每次開新對話都能沿用，不用每次重新貼資料，這正是Project的核心價值。</p>
+</details>
+</div>
+
+<div class="notes">
+<label>📝 我的筆記 — Domain 5</label>
+<textarea data-note-id="d5" placeholder="..."></textarea>
+<div class="saved"></div>
+</div>
+
+<h2 class="domain" id="d6">Domain 6 · Configuration and Knowledge Management <span class="weight">15%</span></h2>
+<div class="summary"><b>重點摘要：</b>設定一次Claude Project，讓後面每次對話都受益。核心是instructions撰寫、知識來源管理、以及配置「退化」的診斷（原Troubleshooting的一半併入這裡）。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>Custom instructions：</b>寫清楚角色、語氣、該遵守的規則、輸出格式偏好——要具體可執行，不要寫空泛的「請表現專業」。</li>
+<li><b>知識來源管理：</b>上傳檔案、連接Google Drive/Gmail等connector，定期檢查資料是否過期、是否有衝突版本。</li>
+<li><b>配置生命週期退化診斷：</b>當輸出品質變差，要能定位是哪一層出問題——① instructions本身過時或矛盾 ② 知識來源資料過期（上傳的文件已經不是最新版）③ Skill版本沒更新 ④ 累積的memory裡有錯誤資訊或過時的上下文,持續汙染後續回答。</li>
+<li><b>維護紀律：</b>配置不是設完就結束,要定期回顧,尤其當業務規則/資料/團隊慣例改變時要同步更新。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目給一個「Project最近回答開始不準」的情境,選項會混淆「換個新Project重來」跟「找出哪一層退化再修」——通常後者才是對的診斷式解法,除非情況已經複雜到無法追溯。</div>
+
+<div class="quiz">
+<p class="q">情境測驗：你三個月前設定的Project裡，知識庫上傳了公司的定價文件，最近Claude的回答開始引用舊的價格。問題出在哪一層，該怎麼處理？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>問題出在「知識來源過期」這一層（文件本身沒更新），不是instructions或memory的問題。處理方式是移除舊的定價文件、上傳最新版本，並建立定期檢查知識來源時效性的習慣，而不是重新寫instructions或砍掉重建整個Project。</p>
+</details>
+</div>
+
+<div class="notes">
+<label>📝 我的筆記 — Domain 6</label>
+<textarea data-note-id="d6" placeholder="..."></textarea>
+<div class="saved"></div>
+</div>
+
+</div>
+<footer>CCAO-F · 考綱版本 v1.1（2026/12/7起生效）· 內容整理自官方 Skilljar 課程大綱</footer>
+<script src="../assets/notes.js"></script>
+</body>
+</html>

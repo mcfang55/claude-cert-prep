@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F 備考筆記 — Claude Certified Architect, Foundations</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../index.html">← Claude Cert Prep</a><span style="color:var(--muted);font-size:13px">CCAR-F</span></div></header>
+<div class="wrap">
+<h1>CCAR-F · Claude Certified Architect, Foundations</h1>
+<div class="summary"><b>考試速覽：</b>60題／120分鐘／量尺720/1000過關／$125／4個情境從6個題庫隨機抽／考Claude Agent SDK、Claude Code、API、MCP的實戰判斷。<b>範圍之外：</b>fine-tuning、API認證/計費細節、MCP伺服器架設、embeddings/向量資料庫、computer use、vision、streaming、rate limits、雲端平台設定（AWS/GCP/Azure）、prompt caching細節。</div>
+
+<nav class="toc">
+<h2>目錄</h2>
+<ol>
+  <li><a href="#scenarios">六個情境總覽</a></li>
+  <li><a href="#plan">備考計畫（接續CCAO-F）</a></li>
+  <li><a href="#d1">Domain 1 · Agentic Architecture &amp; Orchestration（27%）</a></li>
+  <li><a href="#d2">Domain 2 · Claude Code Configuration &amp; Workflows（20%）</a></li>
+  <li><a href="#d3">Domain 3 · Prompt Engineering &amp; Structured Output（20%）</a></li>
+  <li><a href="#d4">Domain 4 · Tool Design &amp; MCP Integration（18%）</a></li>
+  <li><a href="#d5">Domain 5 · Context Management &amp; Reliability（15%）</a></li>
+</ol>
+</nav>
+
+<h2 class="domain" id="scenarios" style="border-top:none">六個情境總覽（每次考試隨機抽4個）</h2>
+<table class="progress-table">
+<tr><th>情境</th><th>設定</th><th>主要領域</th></tr>
+<tr><td>S1 客服處理Agent</td><td>Claude Agent SDK建的客服agent，用MCP tools（get_customer/lookup_order/process_refund/escalate_to_human），目標80%+首次解決率</td><td>D1, D4, D5</td></tr>
+<tr><td>S2 用Claude Code寫程式</td><td>團隊用Claude Code做code generation/重構/debug/文件，含custom slash commands、CLAUDE.md配置、plan mode vs直接執行</td><td>D2, D5</td></tr>
+<tr><td>S3 多Agent研究系統</td><td>Coordinator agent指派給專門subagents：搜尋/分析文件/綜合發現/產出報告</td><td>D1, D4, D5</td></tr>
+<tr><td>S4 開發者生產力工具</td><td>把Claude整合進開發流程的生產力工具</td><td>D1, D4, D2</td></tr>
+<tr><td>S5 Claude Code用於CI/CD</td><td>自動化code review、測試產生、PR反饋</td><td>D2, D3</td></tr>
+<tr><td>S6 結構化資料抽取</td><td>從文件抽取結構化輸出</td><td>D3, D5</td></tr>
+</table>
+<div class="trap"><b>策略：</b>Domain 5（Context Management）權重最輕但出現在4/6情境裡，等於滲透到很多題目。不能因為它權重15%排在最後就少唸。</div>
+
+<h2 class="domain" id="plan" style="border-top:none">備考計畫</h2>
+<p>CCAO-F考完後緊接著的一個月：Week 1 讀Agentic Architecture（最重）+ 動手用Claude Agent SDK做一個小型多步驟agent；Week 2 讀Claude Code Configuration，實際設定CLAUDE.md、custom slash commands、練習plan mode；Week 3 讀Prompt Engineering & Structured Output + Tool Design/MCP，動手設計幾個MCP tool definition；Week 4 讀Context Management & Reliability + 針對六個情境各寫一次「如果我是架構師會怎麼設計」的練習，再模擬考。</p>
+
+<h2 class="domain" id="d1">Domain 1 · Agentic Architecture &amp; Orchestration <span class="weight">27%</span></h2>
+<div class="summary"><b>重點摘要：</b>全場最重。核心是agent怎麼跑迴圈（request→tool call→result，直到完成）、coordinator怎麼把任務和context正確交給subagent、怎麼用程式碼（不只是靠instructions）強制執行步驟順序、任務分解策略、固定流程(pipeline) vs 可隨發現調整的計畫(adaptive plan)該怎麼選、session的resume/branch。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>Agent loop：</b>model請求→呼叫tool→拿到結果→判斷是否完成或繼續迴圈。要知道何時該終止迴圈（防止無限重試/失控花費）。</li>
+<li><b>Orchestration模式：</b>單一agent做到底 vs coordinator分派給多個專職subagent（像S3的多agent研究系統）——分派的好處是專職化、可平行、可獨立測試；壞處是context傳遞和整合複雜度上升。</li>
+<li><b>Context交接：</b>coordinator交給subagent時要給「剛好夠用」的context，不是全部塞過去，也不能漏掉subagent完成任務必須知道的事。</li>
+<li><b>用程式碼強制順序 vs 只靠instructions：</b>關鍵步驟（像是先驗證身份才能查帳戶）應該用程式邏輯/hooks強制擋下,而不是只在prompt裡告訴Claude「請先驗證」——instructions可能被忽略或在長對話中被稀釋。</li>
+<li><b>Hooks：</b>在tool呼叫前後做檢查/清理，例如擋下超過額度的退款請求（S1的例子）。</li>
+<li><b>固定pipeline vs adaptive plan：</b>任務步驟可預測、順序固定 → pipeline；任務會隨發現的資訊改變下一步該做什麼 → adaptive planning。</li>
+<li><b>Resume/branch session：</b>長任務中斷後怎麼恢復狀態，或從某個節點分支出不同嘗試。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目常考「這個高風險步驟該用hook/程式碼擋，還是寫進system prompt提醒就好」——正解幾乎都是前者，純文字指令對高風險操作不夠可靠。</div>
+<div class="quiz">
+<p class="q">情境測驗（對應S1）：客服agent的process_refund工具可以退款。你該怎麼確保agent不會在沒有人工確認的情況下退超過$500的款項？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>在工具呼叫層加一個hook/程式碼檢查：金額超過$500時強制擋下並轉人工審核，而不是只在system prompt寫「超過$500要請示」。因為agent可能在長對話或複雜情境下忽略純文字指令，程式化的硬性檢查才可靠。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 1</label><textarea data-note-id="d1" placeholder="..."></textarea><div class="saved"></div></div>
+
+<h2 class="domain" id="d2">Domain 2 · Claude Code Configuration &amp; Workflows <span class="weight">20%</span></h2>
+<div class="summary"><b>重點摘要：</b>把Claude Code設定成團隊能用、能自動化的工具：CLAUDE.md怎麼寫、custom slash commands、plan mode vs直接執行該怎麼選、整合進CI/CD（自動code review/測試產生/PR反饋）、人機協作的錯誤處理與升級機制。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>CLAUDE.md：</b>專案層級的持久化context（coding規範、架構慣例、常用指令），讓每次session都不用重講一遍。</li>
+<li><b>Custom slash commands：</b>把團隊常做的重複操作（例如「/review」「/test」）包裝成可重用指令。</li>
+<li><b>Plan mode vs直接執行：</b>複雜/高風險改動先讓Claude出計畫、人確認後再執行；簡單明確的任務可以直接執行。判斷依據是改動範圍和風險,不是任務大小本身。</li>
+<li><b>CI/CD整合（對應S5）：</b>自動化code review留言、測試產生、PR反饋——要設計成「建議+人核准」而不是自動合併高風險變更。</li>
+<li><b>錯誤處理/human-in-the-loop：</b>Claude Code跑到卡住或結果不確定時,該怎麼設計升級路徑給人類工程師。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>CI/CD情境題常誘使你選「全自動合併」選項看起來最有效率，但正解通常保留人工核准的節點。</div>
+<div class="quiz">
+<p class="q">情境測驗（對應S2）：團隊想用Claude Code自動重構一個核心模組。該用plan mode還是直接執行？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>Plan mode。核心模組重構屬於高風險、影響範圍廣的改動，應該先讓Claude產出變更計畫，工程師review確認範圍和風險後才執行，而不是直接讓它改動核心程式碼。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 2</label><textarea data-note-id="d2" placeholder="..."></textarea><div class="saved"></div></div>
+
+<h2 class="domain" id="d3">Domain 3 · Prompt Engineering &amp; Structured Output <span class="weight">20%</span></h2>
+<div class="summary"><b>重點摘要：</b>取得精確、一致、機器可讀的輸出。核心是怎麼設計prompt讓輸出能穩定被下游系統解析（JSON/schema），以及在production場景下的prompt穩健性。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>結構化輸出：</b>明確指定輸出schema（欄位、型別、格式要求），必要時用範例示範預期格式，降低解析失敗率。</li>
+<li><b>穩健性：</b>處理邊角案例（缺資料、格式不符預期的輸入）、避免輸出中混入解釋文字污染給下游系統解析的部分。</li>
+<li><b>結構化資料抽取（對應S6）：</b>從非結構化文件（合約、報表、表單）抽取成結構化欄位，要設計驗證機制確認抽取結果合理（例如必填欄位不可為空、日期格式正確）。</li>
+<li><b>Prompt在production的版本管理：</b>prompt變更要像程式碼一樣有版本控制和測試,不是隨手改。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目會給一個「輸出格式大致正確但有時會夾帶額外解釋文字」的情境,正解通常是強化schema約束/明確禁止額外文字,而不是在下游用regex硬清理。</div>
+<div class="quiz">
+<p class="q">情境測驗（對應S6）：你要Claude從上千份掃描合約抽取「合約金額、簽約日期、對方公司名稱」，餵給下游財務系統。該怎麼確保穩定性？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>明確定義輸出schema（欄位名稱、型別、日期格式），在prompt中要求「只輸出符合schema的結構化資料,不要額外解釋文字」，並加上下游驗證（必填欄位檢查、格式檢查、異常值標記需人工複核），而不是期待每次輸出都剛好能被下游完美解析。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 3</label><textarea data-note-id="d3" placeholder="..."></textarea><div class="saved"></div></div>
+
+<h2 class="domain" id="d4">Domain 4 · Tool Design &amp; MCP Integration <span class="weight">18%</span></h2>
+<div class="summary"><b>重點摘要：</b>工具怎麼被描述、連接、選用。核心是MCP的三個核心元件（tools/resources/prompts）、工具描述寫得好不好直接影響agent選對工具的機率。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>MCP三核心元件：</b>Tools（可執行的動作，例如lookup_order）、Resources（可讀取的資料來源）、Prompts（預先定義的prompt模板）。</li>
+<li><b>工具描述設計：</b>名稱、參數、回傳格式、何時該用/不該用這個工具都要寫清楚——描述不清會讓agent選錯工具或誤用參數。</li>
+<li><b>工具選擇判斷：</b>什麼情境該新增一個專用工具,什麼情境該讓Claude用既有通用能力處理（不是每個需求都該包成一個新tool）。</li>
+<li><b>多工具情境（對應S1/S3）：</b>當agent有多個工具可選（get_customer/lookup_order/process_refund/escalate_to_human），要設計清楚的使用順序和條件，避免跳過必要的驗證步驟。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>題目會考「要不要幫這個簡單任務新增一個專用MCP工具」——如果現有工具/通用能力就能處理，正解通常是不需要新增，過度拆分工具會增加維護和選錯工具的風險。</div>
+<div class="quiz">
+<p class="q">情境測驗（對應S1）：客服agent查到同名同姓的兩個客戶，lookup_order回傳兩筆結果。Agent該怎麼處理？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>Agent應該要求更多識別資訊（例如訂單號、電話後四位）來消除歧義，而不是猜一個或隨便選第一筆處理退款——這會導致處理錯客戶帳戶的風險。這也呼應「case facts」區塊的概念：agent要能明確表達「目前已確認的事實」和「尚待確認的事項」。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 4</label><textarea data-note-id="d4" placeholder="..."></textarea><div class="saved"></div></div>
+
+<h2 class="domain" id="d5">Domain 5 · Context Management &amp; Reliability <span class="weight">15%</span></h2>
+<div class="summary"><b>重點摘要：</b>權重最輕但滲透最廣（4/6情境的主要領域）。核心是長文件/多輪對話/多agent交接時怎麼維持context準確性，以及錯誤處理、human-in-the-loop、self-evaluation的可靠性設計。</div>
+<details class="detail"><summary>📖 細節展開</summary>
+<ul>
+<li><b>長context管理：</b>多步驟任務中context會不斷累積,要知道何時該摘要/裁剪,避免早期資訊被稀釋或矛盾資訊混入。</li>
+<li><b>多agent交接：</b>coordinator傳給subagent的context要完整但精簡（同Domain 1的交接概念，但這裡的視角是「可靠性」而非「架構設計」）。</li>
+<li><b>升級與人機協作：</b>agent什麼時候該escalate_to_human而不是硬撐著自己做決定——信心不足、資料矛盾、超出授權範圍時都該升級。</li>
+<li><b>Self-evaluation：</b>讓agent在完成任務後自我檢查結果是否合理（例如退款金額是否超過訂單金額）,這是降低錯誤外流的一層防線，但不能取代人工複核高風險操作。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>容易被當成「不重要」的領域（權重最低），但因為滲透進4個情境，實際上出題機會不低，不要跳過。</div>
+<div class="quiz">
+<p class="q">情境測驗（對應S3）：多agent研究系統裡，「分析文件」subagent回傳的結論跟「搜尋網路」subagent的資料有矛盾。Coordinator該怎麼處理？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>Coordinator不該自行挑一個當「正確答案」硬寫進報告，而是應該標記這個矛盾、可能觸發再次確認（要求其中一個subagent補充來源或重新查核），或在最終報告中誠實呈現矛盾並建議人工複核，而不是掩蓋不確定性。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 5</label><textarea data-note-id="d5" placeholder="..."></textarea><div class="saved"></div></div>
+
+</div>
+<footer>CCAR-F · 考綱版本 v1.0（2026年7月起生效，官方未公告12/7起有變更）· 內容整理自官方Skilljar課程大綱與Anthropic考試指南</footer>
+<script src="../assets/notes.js"></script>
+</body>
+</html>
