@@ -19,9 +19,9 @@
   <li><a href="#scenarios">六個情境總覽</a></li>
   <li><a href="#plan">備考計畫（接續CCAO-F）</a></li>
   <li><a href="#d1">Domain 1 · Agentic Architecture &amp; Orchestration（27%）</a></li>
-  <li><a href="#d2">Domain 2 · Claude Code Configuration &amp; Workflows（20%）</a></li>
-  <li><a href="#d3">Domain 3 · Prompt Engineering &amp; Structured Output（20%）</a></li>
-  <li><a href="#d4">Domain 4 · Tool Design &amp; MCP Integration（18%）</a></li>
+  <li><a href="#d3">Domain 3 · Claude Code Configuration &amp; Workflows（20%）</a></li>
+  <li><a href="#d4">Domain 4 · Prompt Engineering &amp; Structured Output（20%）</a></li>
+  <li><a href="#d2">Domain 2 · Tool Design &amp; MCP Integration（18%）</a></li>
   <li><a href="#d5">Domain 5 · Context Management &amp; Reliability（15%）</a></li>
 </ol>
 </nav>
@@ -63,7 +63,7 @@
 </div>
 <div class="notes"><label>📝 我的筆記 — Domain 1</label><textarea data-note-id="d1" placeholder="..."></textarea><div class="saved"></div></div>
 
-<h2 class="domain" id="d2">Domain 2 · Claude Code Configuration &amp; Workflows <span class="weight">20%</span></h2>
+<h2 class="domain" id="d3">Domain 3 · Claude Code Configuration &amp; Workflows <span class="weight">20%</span></h2>
 <div class="summary"><b>重點摘要：</b>把Claude Code設定成團隊能用、能自動化的工具：CLAUDE.md怎麼寫、custom slash commands、plan mode vs直接執行該怎麼選、整合進CI/CD（自動code review/測試產生/PR反饋）、人機協作的錯誤處理與升級機制。</div>
 <details class="detail"><summary>📖 細節展開</summary>
 <ul>
@@ -81,9 +81,9 @@
 <p><b>答案：</b>Plan mode。核心模組重構屬於高風險、影響範圍廣的改動，應該先讓Claude產出變更計畫，工程師review確認範圍和風險後才執行，而不是直接讓它改動核心程式碼。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 2</label><textarea data-note-id="d2" placeholder="..."></textarea><div class="saved"></div></div>
+<div class="notes"><label>📝 我的筆記 — Domain 2</label><textarea data-note-id="d3" placeholder="..."></textarea><div class="saved"></div></div>
 
-<h2 class="domain" id="d3">Domain 3 · Prompt Engineering &amp; Structured Output <span class="weight">20%</span></h2>
+<h2 class="domain" id="d4">Domain 4 · Prompt Engineering &amp; Structured Output <span class="weight">20%</span></h2>
 <div class="summary"><b>重點摘要：</b>取得精確、一致、機器可讀的輸出。核心是怎麼設計prompt讓輸出能穩定被下游系統解析（JSON/schema），以及在production場景下的prompt穩健性。</div>
 <details class="detail"><summary>📖 細節展開</summary>
 <ul>
@@ -100,9 +100,9 @@
 <p><b>答案：</b>明確定義輸出schema（欄位名稱、型別、日期格式），在prompt中要求「只輸出符合schema的結構化資料,不要額外解釋文字」，並加上下游驗證（必填欄位檢查、格式檢查、異常值標記需人工複核），而不是期待每次輸出都剛好能被下游完美解析。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 3</label><textarea data-note-id="d3" placeholder="..."></textarea><div class="saved"></div></div>
+<div class="notes"><label>📝 我的筆記 — Domain 3</label><textarea data-note-id="d4" placeholder="..."></textarea><div class="saved"></div></div>
 
-<h2 class="domain" id="d4">Domain 4 · Tool Design &amp; MCP Integration <span class="weight">18%</span></h2>
+<h2 class="domain" id="d2">Domain 2 · Tool Design &amp; MCP Integration <span class="weight">18%</span></h2>
 <div class="summary"><b>重點摘要：</b>工具怎麼被描述、連接、選用。核心是MCP的三個核心元件（tools/resources/prompts）、工具描述寫得好不好直接影響agent選對工具的機率。</div>
 <details class="detail"><summary>📖 細節展開</summary>
 <ul>
@@ -119,7 +119,7 @@
 <p><b>答案：</b>Agent應該要求更多識別資訊（例如訂單號、電話後四位）來消除歧義，而不是猜一個或隨便選第一筆處理退款——這會導致處理錯客戶帳戶的風險。這也呼應「case facts」區塊的概念：agent要能明確表達「目前已確認的事實」和「尚待確認的事項」。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 4</label><textarea data-note-id="d4" placeholder="..."></textarea><div class="saved"></div></div>
+<div class="notes"><label>📝 我的筆記 — Domain 4</label><textarea data-note-id="d2" placeholder="..."></textarea><div class="saved"></div></div>
 
 <h2 class="domain" id="d5">Domain 5 · Context Management &amp; Reliability <span class="weight">15%</span></h2>
 <div class="summary"><b>重點摘要：</b>權重最輕但滲透最廣（4/6情境的主要領域）。核心是長文件/多輪對話/多agent交接時怎麼維持context準確性，以及錯誤處理、human-in-the-loop、self-evaluation的可靠性設計。</div>
