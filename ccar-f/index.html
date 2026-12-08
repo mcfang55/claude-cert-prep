@@ -7,141 +7,218 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="../index.html">← Claude Cert Prep</a><span style="color:var(--muted);font-size:13px">CCAR-F</span></div></header>
+<header class="top"><div class="wrap"><a href="../index.html">← Claude Cert Prep</a><span style="color:var(--muted);font-size:13px">CCAR-F · 考試日 2027-02-15</span></div></header>
 <div class="wrap">
 <h1>CCAR-F · Claude Certified Architect, Foundations</h1>
-<div class="summary"><b>考試速覽：</b>60題／120分鐘／量尺720/1000過關／$125／4個情境從6個題庫隨機抽／考Claude Agent SDK、Claude Code、API、MCP的實戰判斷。<b>範圍之外：</b>fine-tuning、API認證/計費細節、MCP伺服器架設、embeddings/向量資料庫、computer use、vision、streaming、rate limits、雲端平台設定（AWS/GCP/Azure）、prompt caching細節。</div>
-<div class="trap"><b>⚠️ 這份筆記的侵限：</b>內容是我根據課程大綱＋官方考綱整理的概念框架，不是逐字照抄Skilljar影片（我沒有你的帳號權限看影片）。真正的深度要靠你看完每個模組後，把影片裡講的具體框架/案例/官方用詞回報給我，我才能把筆記從「方向對」補強到「考試等級」。沒有這個回報循環，光看這頁不足以保證通過。</div>
+<div class="summary"><b>考試速覽：</b>60 題／120 分鐘／720/1000 過關／US$125／4 個情境從 6 個隨機抽。考 Claude Agent SDK、Claude Code、Claude API、MCP 的實戰判斷。<b>範圍之外（官方明列）：</b>fine-tuning、API 認證與計費、MCP 伺服器部署、embedding／向量資料庫實作、computer use、vision、streaming、rate limit 與價格計算、雲端平台設定、prompt caching 實作細節、tokenization。</div>
+<div class="trap"><b>⚠️ 內容來源：</b>本頁依官方 Exam Guide v1.1（2026-11，30 個 task statement 與 v1.0 相同）逐條整理，題目為自編練習題，不是官方題庫。官方 12 題樣題在 Guide §9，請另外做一次。</div>
 
 <nav class="toc">
 <h2>目錄</h2>
 <ol>
   <li><a href="#scenarios">六個情境總覽</a></li>
-  <li><a href="#plan">備考計畫（接續CCAO-F）</a></li>
+  <li><a href="#patterns">五個反覆出現的正解模式</a></li>
   <li><a href="#d1">Domain 1 · Agentic Architecture &amp; Orchestration（27%）</a></li>
+  <li><a href="#d2">Domain 2 · Tool Design &amp; MCP Integration（18%）</a></li>
   <li><a href="#d3">Domain 3 · Claude Code Configuration &amp; Workflows（20%）</a></li>
   <li><a href="#d4">Domain 4 · Prompt Engineering &amp; Structured Output（20%）</a></li>
-  <li><a href="#d2">Domain 2 · Tool Design &amp; MCP Integration（18%）</a></li>
   <li><a href="#d5">Domain 5 · Context Management &amp; Reliability（15%）</a></li>
 </ol>
 </nav>
 
-<h2 class="domain" id="scenarios" style="border-top:none">六個情境總覽（每次考試隨機抽4個）</h2>
+<h2 class="domain" id="scenarios" style="border-top:none">六個情境總覽（每次考試隨機抽 4 個）</h2>
 <table class="progress-table">
 <tr><th>情境</th><th>設定</th><th>主要領域</th></tr>
-<tr><td>S1 客服處理Agent</td><td>Claude Agent SDK建的客服agent，用MCP tools（get_customer/lookup_order/process_refund/escalate_to_human），目標80%+首次解決率</td><td>D1, D4, D5</td></tr>
-<tr><td>S2 用Claude Code寫程式</td><td>團隊用Claude Code做code generation/重構/debug/文件，含custom slash commands、CLAUDE.md配置、plan mode vs直接執行</td><td>D2, D5</td></tr>
-<tr><td>S3 多Agent研究系統</td><td>Coordinator agent指派給專門subagents：搜尋/分析文件/綜合發現/產出報告</td><td>D1, D4, D5</td></tr>
-<tr><td>S4 開發者生產力工具</td><td>把Claude整合進開發流程的生產力工具</td><td>D1, D4, D2</td></tr>
-<tr><td>S5 Claude Code用於CI/CD</td><td>自動化code review、測試產生、PR反饋</td><td>D2, D3</td></tr>
-<tr><td>S6 結構化資料抽取</td><td>從文件抽取結構化輸出</td><td>D3, D5</td></tr>
+<tr><td>S1 客服處理 Agent</td><td>Agent SDK＋MCP 工具（get_customer／lookup_order／process_refund／escalate_to_human），目標首次解決率 80%+</td><td>D1, D2, D5</td></tr>
+<tr><td>S2 用 Claude Code 寫程式</td><td>slash commands、CLAUDE.md、plan mode vs 直接執行</td><td>D3, D5</td></tr>
+<tr><td>S3 多 Agent 研究系統</td><td>coordinator 分派搜尋／文件分析／綜整／報告 subagent，產出附引用的報告</td><td>D1, D2, D5</td></tr>
+<tr><td>S4 開發者生產力工具</td><td>Agent SDK＋內建工具（Read/Write/Bash/Grep/Glob）＋MCP，探索陌生 codebase</td><td>D2, D3, D1</td></tr>
+<tr><td>S5 Claude Code 用於 CI/CD</td><td>自動 code review、測試產生、PR 回饋，降低 false positive</td><td>D3, D4</td></tr>
+<tr><td>S6 結構化資料抽取</td><td>非結構化文件 → JSON schema 驗證 → 下游系統</td><td>D4, D5</td></tr>
 </table>
-<div class="trap"><b>策略：</b>Domain 5（Context Management）權重最輕但出現在4/6情境裡，等於滲透到很多題目。不能因為它權重15%排在最後就少唸。</div>
+<div class="trap"><b>策略：</b>D5 權重最低，但是 4 個情境的主要領域；D2 出現在 3 個情境。不能因權重低就少唸。</div>
 
-<h2 class="domain" id="plan" style="border-top:none">備考計畫</h2>
-<p>CCAO-F考完後緊接著的一個月：Week 1 讀Agentic Architecture（最重）+ 動手用Claude Agent SDK做一個小型多步驟agent；Week 2 讀Claude Code Configuration，實際設定CLAUDE.md、custom slash commands、練習plan mode；Week 3 讀Prompt Engineering & Structured Output + Tool Design/MCP，動手設計幾個MCP tool definition；Week 4 讀Context Management & Reliability + 針對六個情境各寫一次「如果我是架構師會怎麼設計」的練習，再模擬考。</p>
+<h2 class="domain" id="patterns" style="border-top:none">五個反覆出現的正解模式</h2>
+<ol>
+<li><b>確定性 &gt; 機率性：</b>規則必須每次成立（身分驗證、金額上限）→ hook／程式化前置閘門，不是 prompt 指示或 few-shot。</li>
+<li><b>最小改動修根因：</b>改 tool description → few-shot → routing classifier → 訓練模型，越後面越可能是過度設計的誘答。</li>
+<li><b>明確判準 &gt; 信心分數與情緒：</b>LLM 自報 confidence、sentiment 都不是可靠的升級判準。</li>
+<li><b>脈絡要明確傳遞：</b>subagent 不繼承 coordinator 的對話，要把前面的發現直接寫進它的 prompt。</li>
+<li><b>保留出處與結構：</b>數字、日期、來源、claim-source 對應不可壓成散文摘要；有衝突就並列標註，不要自己挑一個。</li>
+</ol>
 
+<!-- ============ D1 ============ -->
 <h2 class="domain" id="d1">Domain 1 · Agentic Architecture &amp; Orchestration <span class="weight">27%</span></h2>
-<div class="summary"><b>重點摘要：</b>全場最重。核心是agent怎麼跑迴圈（request→tool call→result，直到完成）、coordinator怎麼把任務和context正確交給subagent、怎麼用程式碼（不只是靠instructions）強制執行步驟順序、任務分解策略、固定流程(pipeline) vs 可隨發現調整的計畫(adaptive plan)該怎麼選、session的resume/branch。</div>
-<details class="detail"><summary>📖 細節展開</summary>
+<div class="summary"><b>重點摘要：</b>全場最重。agentic 迴圈靠 <code>stop_reason</code> 驅動；coordinator 以 hub-and-spoke 管理 subagent，並且必須顯式傳遞脈絡；必須保證的業務規則用程式化閘門或 hook；依任務可預測性選 prompt chaining 或動態分解；session 依舊結果是否過期選 resume 或帶摘要重開。</div>
+<details class="detail"><summary>📖 細節展開（TS 1.1–1.7）</summary>
 <ul>
-<li><b>Agent loop：</b>model請求→呼叫tool→拿到結果→判斷是否完成或繼續迴圈。要知道何時該終止迴圈（防止無限重試/失控花費）。</li>
-<li><b>Orchestration模式：</b>單一agent做到底 vs coordinator分派給多個專職subagent（像S3的多agent研究系統）——分派的好處是專職化、可平行、可獨立測試；壞處是context傳遞和整合複雜度上升。</li>
-<li><b>Context交接：</b>coordinator交給subagent時要給「剛好夠用」的context，不是全部塞過去，也不能漏掉subagent完成任務必須知道的事。</li>
-<li><b>用程式碼強制順序 vs 只靠instructions：</b>關鍵步驟（像是先驗證身份才能查帳戶）應該用程式邏輯/hooks強制擋下,而不是只在prompt裡告訴Claude「請先驗證」——instructions可能被忽略或在長對話中被稀釋。</li>
-<li><b>Hooks：</b>在tool呼叫前後做檢查/清理，例如擋下超過額度的退款請求（S1的例子）。</li>
-<li><b>固定pipeline vs adaptive plan：</b>任務步驟可預測、順序固定 → pipeline；任務會隨發現的資訊改變下一步該做什麼 → adaptive planning。</li>
-<li><b>Resume/branch session：</b>長任務中斷後怎麼恢復狀態，或從某個節點分支出不同嘗試。</li>
+<li><b>1.1 Agentic 迴圈：</b><code>stop_reason == "tool_use"</code> 就執行工具、把 tool_result 加回對話再送出；<code>"end_turn"</code> 才結束。反模式：解析自然語言判斷結束、把迭代上限當主要停止機制、看有沒有 assistant 文字來判斷完成。</li>
+<li><b>1.2 Coordinator–subagent：</b>hub-and-spoke，所有 subagent 間的溝通、錯誤處理、資訊路由都經 coordinator（可觀測、一致）。coordinator 依問題複雜度動態挑 subagent，不必每次跑全流程。風險：分解過窄 → 覆蓋不全（官方樣題：「創意產業」只拆成視覺藝術三項）。</li>
+<li><b>1.3 Subagent 呼叫：</b>用 <code>Task</code> 工具產生 subagent，coordinator 的 <code>allowedTools</code> 必須含 <code>"Task"</code>；<code>AgentDefinition</code> 定義描述、system prompt、工具限制。平行 = <b>同一個回應</b>裡發出多個 Task 呼叫。傳遞時用結構化格式分開內容與 metadata（URL、文件名、頁碼）。coordinator prompt 寫目標與品質標準，不寫逐步程序。</li>
+<li><b>1.4 強制與交接：</b>prompt 指示的失敗率不是 0；身分驗證這類要求用程式化前置條件擋下游工具。升級給人時附結構化交接摘要（客戶 ID、根因、金額、建議動作），因為接手的人看不到對話。</li>
+<li><b>1.5 Hooks：</b><code>PostToolUse</code> 在模型看到結果前正規化異質格式（Unix timestamp／ISO 8601／數字狀態碼）；攔截外送工具呼叫以擋下違規動作（例：退款 &gt; $500）並導向人工。</li>
+<li><b>1.6 任務分解：</b>可預測的多面向審查 → prompt chaining（逐檔分析＋跨檔整合）；開放式調查 → 動態分解（先畫結構、找高影響區、隨發現調整）。</li>
+<li><b>1.7 Session：</b><code>--resume &lt;name&gt;</code> 續接；<code>fork_session</code> 從同一基礎分支比較兩種做法。舊 tool result 已過期 → 新 session＋結構化摘要，比 resume 可靠；resume 時要告知哪些檔案改過。</li>
 </ul>
 </details>
-<div class="trap"><b>常見陷阱：</b>題目常考「這個高風險步驟該用hook/程式碼擋，還是寫進system prompt提醒就好」——正解幾乎都是前者，純文字指令對高風險操作不夠可靠。</div>
+<div class="trap"><b>常見陷阱：</b>「在 system prompt 寫明必須先驗證」「加 few-shot 示範先呼叫 get_customer」看起來合理，但規則需要保證成立時都是錯的——正解是程式化前置條件。另一個陷阱是把 subagent 想成看得到主對話。</div>
 <div class="quiz">
-<p class="q">情境測驗（對應S1）：客服agent的process_refund工具可以退款。你該怎麼確保agent不會在沒有人工確認的情況下退超過$500的款項？</p>
+<p class="q">Q1（S1）：process_refund 可直接退款。公司規定超過 $500 必須人工核准。最可靠的做法？<br>A. system prompt 加粗寫明「超過 $500 必須轉人工」<br>B. 攔截 process_refund 呼叫的 hook：金額 &gt; $500 時擋下並導向 escalate_to_human<br>C. 加 5 個 few-shot 示範大額退款要轉人工<br>D. 讓 agent 每次退款前自評信心分數，低於 7 分轉人工</p>
 <details><summary>看答案與解析</summary>
-<p><b>答案：</b>在工具呼叫層加一個hook/程式碼檢查：金額超過$500時強制擋下並轉人工審核，而不是只在system prompt寫「超過$500要請示」。因為agent可能在長對話或複雜情境下忽略純文字指令，程式化的硬性檢查才可靠。</p>
+<p><b>B。</b>必須保證成立的業務規則用 hook 做確定性攔截（TS 1.5）。A、C 都是機率性遵循，失敗率非 0；D 的自報信心與金額規則無關，而且校準不佳。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 1</label><textarea data-note-id="d1" placeholder="..."></textarea><div class="saved"></div></div>
-
-<h2 class="domain" id="d3">Domain 3 · Claude Code Configuration &amp; Workflows <span class="weight">20%</span></h2>
-<div class="summary"><b>重點摘要：</b>把Claude Code設定成團隊能用、能自動化的工具：CLAUDE.md怎麼寫、custom slash commands、plan mode vs直接執行該怎麼選、整合進CI/CD（自動code review/測試產生/PR反饋）、人機協作的錯誤處理與升級機制。</div>
-<details class="detail"><summary>📖 細節展開</summary>
-<ul>
-<li><b>CLAUDE.md：</b>專案層級的持久化context（coding規範、架構慣例、常用指令），讓每次session都不用重講一遍。</li>
-<li><b>Custom slash commands：</b>把團隊常做的重複操作（例如「/review」「/test」）包裝成可重用指令。</li>
-<li><b>Plan mode vs直接執行：</b>複雜/高風險改動先讓Claude出計畫、人確認後再執行；簡單明確的任務可以直接執行。判斷依據是改動範圍和風險,不是任務大小本身。</li>
-<li><b>CI/CD整合（對應S5）：</b>自動化code review留言、測試產生、PR反饋——要設計成「建議+人核准」而不是自動合併高風險變更。</li>
-<li><b>錯誤處理/human-in-the-loop：</b>Claude Code跑到卡住或結果不確定時,該怎麼設計升級路徑給人類工程師。</li>
-</ul>
-</details>
-<div class="trap"><b>常見陷阱：</b>CI/CD情境題常誘使你選「全自動合併」選項看起來最有效率，但正解通常保留人工核准的節點。</div>
 <div class="quiz">
-<p class="q">情境測驗（對應S2）：團隊想用Claude Code自動重構一個核心模組。該用plan mode還是直接執行？</p>
+<p class="q">Q2（S3）：coordinator 目前先呼叫 web search subagent，等結果回來後下一輪才呼叫 document analysis subagent。兩者互不相依，整體延遲太長。最直接的改法？<br>A. 在 coordinator 的同一個回應中同時發出兩個 Task 工具呼叫<br>B. 把兩個 subagent 合併成一個同時做搜尋與分析的 agent<br>C. 改用 Message Batches API 送出兩個 subagent 請求<br>D. 提高 coordinator 的 max_tokens 讓它一次想完</p>
 <details><summary>看答案與解析</summary>
-<p><b>答案：</b>Plan mode。核心模組重構屬於高風險、影響範圍廣的改動，應該先讓Claude產出變更計畫，工程師review確認範圍和風險後才執行，而不是直接讓它改動核心程式碼。</p>
+<p><b>A。</b>平行產生 subagent 的方法是同一回應內多個 Task 呼叫（TS 1.3）。B 破壞專職分工，工具過多會降低選用可靠度；C 的 batch 最長 24 小時、無延遲保證，而且不支援請求中途的多輪工具呼叫；D 與延遲無關。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 2</label><textarea data-note-id="d3" placeholder="..."></textarea><div class="saved"></div></div>
-
-<h2 class="domain" id="d4">Domain 4 · Prompt Engineering &amp; Structured Output <span class="weight">20%</span></h2>
-<div class="summary"><b>重點摘要：</b>取得精確、一致、機器可讀的輸出。核心是怎麼設計prompt讓輸出能穩定被下游系統解析（JSON/schema），以及在production場景下的prompt穩健性。</div>
-<details class="detail"><summary>📖 細節展開</summary>
-<ul>
-<li><b>結構化輸出：</b>明確指定輸出schema（欄位、型別、格式要求），必要時用範例示範預期格式，降低解析失敗率。</li>
-<li><b>穩健性：</b>處理邊角案例（缺資料、格式不符預期的輸入）、避免輸出中混入解釋文字污染給下游系統解析的部分。</li>
-<li><b>結構化資料抽取（對應S6）：</b>從非結構化文件（合約、報表、表單）抽取成結構化欄位，要設計驗證機制確認抽取結果合理（例如必填欄位不可為空、日期格式正確）。</li>
-<li><b>Prompt在production的版本管理：</b>prompt變更要像程式碼一樣有版本控制和測試,不是隨手改。</li>
-</ul>
-</details>
-<div class="trap"><b>常見陷阱：</b>題目會給一個「輸出格式大致正確但有時會夾帶額外解釋文字」的情境,正解通常是強化schema約束/明確禁止額外文字,而不是在下游用regex硬清理。</div>
 <div class="quiz">
-<p class="q">情境測驗（對應S6）：你要Claude從上千份掃描合約抽取「合約金額、簽約日期、對方公司名稱」，餵給下游財務系統。該怎麼確保穩定性？</p>
+<p class="q">Q3（S4）：昨天用 Claude Code 調查一個 legacy 模組的相依關係，今天同事已重構其中 6 個檔案，昨天大部分 tool result 已過期。要繼續調查，最可靠的做法？<br>A. <code>--resume</code> 昨天的 session，直接接著問<br>B. 開新 session，注入昨天發現的結構化摘要，並說明哪些檔案已改動<br>C. <code>fork_session</code> 從昨天的 session 分支出來繼續<br>D. resume 後要求 Claude「忽略過期的資訊」</p>
 <details><summary>看答案與解析</summary>
-<p><b>答案：</b>明確定義輸出schema（欄位名稱、型別、日期格式），在prompt中要求「只輸出符合schema的結構化資料,不要額外解釋文字」，並加上下游驗證（必填欄位檢查、格式檢查、異常值標記需人工複核），而不是期待每次輸出都剛好能被下游完美解析。</p>
+<p><b>B。</b>先前的工具結果大多過期時，帶摘要重開比 resume 可靠（TS 1.7）。A、C 都會帶著過期的工具結果；D 靠模型自己判斷哪些過期，不可靠。若只有少數檔案改動、多數脈絡仍有效，才選 resume 並告知改動的檔案。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 3</label><textarea data-note-id="d4" placeholder="..."></textarea><div class="saved"></div></div>
+<div class="notes"><label>📝 我的筆記 — Domain 1</label><textarea data-note-id="ccarf-d1" placeholder="..."></textarea><div class="saved"></div></div>
 
+<!-- ============ D2 ============ -->
 <h2 class="domain" id="d2">Domain 2 · Tool Design &amp; MCP Integration <span class="weight">18%</span></h2>
-<div class="summary"><b>重點摘要：</b>工具怎麼被描述、連接、選用。核心是MCP的三個核心元件（tools/resources/prompts）、工具描述寫得好不好直接影響agent選對工具的機率。</div>
-<details class="detail"><summary>📖 細節展開</summary>
+<div class="summary"><b>重點摘要：</b>tool description 是模型選工具的主要依據；功能重疊時要改描述、改名或拆成專用工具。錯誤要回結構化 metadata（類別、可否重試）。每個 agent 只給角色需要的 4–5 個工具；<code>tool_choice</code> 有 auto／any／強制指定三種。MCP 分專案層 <code>.mcp.json</code> 與使用者層 <code>~/.claude.json</code>；內建工具各有分工。</div>
+<details class="detail"><summary>📖 細節展開（TS 2.1–2.5）</summary>
 <ul>
-<li><b>MCP三核心元件：</b>Tools（可執行的動作，例如lookup_order）、Resources（可讀取的資料來源）、Prompts（預先定義的prompt模板）。</li>
-<li><b>工具描述設計：</b>名稱、參數、回傳格式、何時該用/不該用這個工具都要寫清楚——描述不清會讓agent選錯工具或誤用參數。</li>
-<li><b>工具選擇判斷：</b>什麼情境該新增一個專用工具,什麼情境該讓Claude用既有通用能力處理（不是每個需求都該包成一個新tool）。</li>
-<li><b>多工具情境（對應S1/S3）：</b>當agent有多個工具可選（get_customer/lookup_order/process_refund/escalate_to_human），要設計清楚的使用順序和條件，避免跳過必要的驗證步驟。</li>
+<li><b>2.1 工具介面：</b>描述要寫輸入格式、範例查詢、邊界與「何時用這個而不是那個」。重疊（analyze_content vs analyze_document）→ 改名＋改描述，或把泛用工具拆成有明確輸入輸出契約的專用工具。也要檢查 system prompt 的關鍵字是否把模型導向錯的工具。</li>
+<li><b>2.2 結構化錯誤：</b>MCP <code>isError</code>；分 transient（逾時）、validation（輸入錯）、business（政策違規）、permission；回 <code>errorCategory</code>、<code>isRetryable</code>、可讀說明。統一回「Operation failed」會讓 agent 無法決定怎麼恢復。查無資料是成功的空結果，不是錯誤。</li>
+<li><b>2.3 工具分配：</b>18 個工具比 4–5 個更容易選錯；專職 agent 拿到範圍外的工具會誤用。高頻跨角色需求給一個範圍很窄的工具（如 verify_fact）。<code>tool_choice: "any"</code> 保證一定呼叫工具；<code>{"type":"tool","name":...}</code> 強制先跑指定工具。</li>
+<li><b>2.4 MCP 整合：</b>團隊共用 → 專案 <code>.mcp.json</code>（進版控）＋ <code>${ENV_VAR}</code> 展開憑證；個人實驗 → <code>~/.claude.json</code>。所有 server 的工具在連線時一起被發現。標準整合（Jira）優先用社群 server。用 MCP <b>resources</b> 暴露目錄（issue 摘要、schema），減少探索式工具呼叫。</li>
+<li><b>2.5 內建工具：</b>Grep 搜內容、Glob 依檔名找檔、Read／Write 整檔、Edit 靠唯一文字錨點；錨點不唯一時退回 Read＋Write。從 Grep 找入口再 Read 追 import，不要一開始就讀全部。</li>
 </ul>
 </details>
-<div class="trap"><b>常見陷阱：</b>題目會考「要不要幫這個簡單任務新增一個專用MCP工具」——如果現有工具/通用能力就能處理，正解通常是不需要新增，過度拆分工具會增加維護和選錯工具的風險。</div>
+<div class="trap"><b>常見陷阱：</b>「加一層 routing classifier」「把兩個工具合併成萬用工具」是過度設計或偏離根因的誘答；描述太簡略時，第一步是改寫描述。注意：拆分泛用工具是官方列出的正確技巧，並非「工具越少越好」。</div>
 <div class="quiz">
-<p class="q">情境測驗（對應S1）：客服agent查到同名同姓的兩個客戶，lookup_order回傳兩筆結果。Agent該怎麼處理？</p>
+<p class="q">Q1（S1）：MCP 工具失敗時一律回傳 <code>"Operation failed"</code>。log 顯示 agent 遇到權限不足也一直重試，遇到逾時卻直接放棄。最該先改什麼？<br>A. 在 system prompt 說明「權限錯誤不要重試」<br>B. 工具回傳 <code>isError</code> 並附 errorCategory、isRetryable 與可讀說明<br>C. 在 client 端對所有錯誤統一做 3 次 exponential backoff<br>D. 任何工具錯誤都直接呼叫 escalate_to_human</p>
 <details><summary>看答案與解析</summary>
-<p><b>答案：</b>Agent應該要求更多識別資訊（例如訂單號、電話後四位）來消除歧義，而不是猜一個或隨便選第一筆處理退款——這會導致處理錯客戶帳戶的風險。這也呼應「case facts」區塊的概念：agent要能明確表達「目前已確認的事實」和「尚待確認的事項」。</p>
+<p><b>B。</b>根因是錯誤資訊不足，agent 無從區分（TS 2.2）。A 要模型猜錯誤類型；C 對權限與業務錯誤重試是浪費，還可能造成重複副作用；D 把可在本地恢復的暫時性錯誤也升級，會拉低首次解決率。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 4</label><textarea data-note-id="d2" placeholder="..."></textarea><div class="saved"></div></div>
+<div class="quiz">
+<p class="q">Q2（S4）：團隊要共用一個 GitHub MCP server，token 不能進版控；另一位工程師想試一個實驗性 server，不想影響別人。正確設定？（選 2）<br>A. 在專案 <code>.mcp.json</code> 設 GitHub server，token 用 <code>${GITHUB_TOKEN}</code><br>B. 把 token 寫進 <code>.mcp.json</code> 並把檔案加入 .gitignore<br>C. 實驗性 server 設在該工程師的 <code>~/.claude.json</code><br>D. 實驗性 server 也加進專案 <code>.mcp.json</code>，再請其他人停用</p>
+<details><summary>看答案與解析</summary>
+<p><b>A、C。</b>共用設定放專案層並用環境變數展開；個人或實驗設定放使用者層（TS 2.4）。B 讓共用設定無法經版控分享；D 會影響全隊。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">Q3（S3）：synthesis agent 被給了全部 web search 工具後，常常自己跑去搜尋，結果覆蓋了 search agent 的工作、引用格式也亂掉。它真正需要的只是偶爾查證日期或數字。最佳調整？<br>A. 移除 synthesis agent 的搜尋工具，只給一個範圍很窄的 verify_fact 工具；複雜查證仍經 coordinator 交給 search agent<br>B. 在 synthesis agent 的 prompt 寫「除非必要不要搜尋」<br>C. 把 search 與 synthesis 合併成一個 agent<br>D. 讓 synthesis agent 保留全部工具，但用 tool_choice: "auto"</p>
+<details><summary>看答案與解析</summary>
+<p><b>A。</b>依角色限制工具，高頻需求給窄範圍的跨角色工具（TS 2.3）。B 是機率性指示；C 破壞專職分工；D 的 auto 本來就是預設值，改了也沒有變化。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 2</label><textarea data-note-id="ccarf-d2" placeholder="..."></textarea><div class="saved"></div></div>
 
+<!-- ============ D3 ============ -->
+<h2 class="domain" id="d3">Domain 3 · Claude Code Configuration &amp; Workflows <span class="weight">20%</span></h2>
+<div class="summary"><b>重點摘要：</b>CLAUDE.md 分使用者／專案／目錄三層，用 @import 與 <code>.claude/rules/</code> 模組化；path-scoped rules 用 glob 條件載入；slash commands 與 skills 分專案（進版控）與個人；skill frontmatter 有 <code>context: fork</code>、<code>allowed-tools</code>、<code>argument-hint</code>；plan mode 用於架構性、多檔案改動；CI 用 <code>-p</code>、<code>--output-format json</code>、<code>--json-schema</code>。</div>
+<details class="detail"><summary>📖 細節展開（TS 3.1–3.6）</summary>
+<ul>
+<li><b>3.1 CLAUDE.md 階層：</b><code>~/.claude/CLAUDE.md</code> 只對自己生效，不會經版控分享（新成員拿不到指示的常見原因）。專案層 <code>.claude/CLAUDE.md</code> 或根目錄；子目錄 CLAUDE.md。<code>@import</code> 依套件引入相關規範；<code>/memory</code> 查看實際載入了哪些記憶檔。</li>
+<li><b>3.2 Commands 與 skills：</b><code>.claude/commands/</code>（團隊）vs <code>~/.claude/commands/</code>（個人）；<code>.claude/skills/</code> 的 SKILL.md。<code>context: fork</code> 讓冗長或探索性輸出在隔離的 sub-agent 跑；<code>allowed-tools</code> 限制工具；<code>argument-hint</code> 提示必填參數。skill 是按需叫用，CLAUDE.md 是永遠載入的通用規範。</li>
+<li><b>3.3 Path-specific rules：</b><code>.claude/rules/*.md</code> 加 YAML <code>paths: ["terraform/**/*"]</code>，只有編輯符合的檔案時才載入；散在各目錄的同類檔案（<code>**/*.test.tsx</code>）用 glob，比每個子目錄放 CLAUDE.md 好。</li>
+<li><b>3.4 Plan mode：</b>大規模、多種可行做法、架構決策、多檔案改動 → plan mode；單檔、範圍明確的修正 → 直接執行。可先 plan 再直接執行。Explore subagent 隔離冗長的探索輸出。</li>
+<li><b>3.5 迭代精修：</b>文字描述被解讀不一致時，給 2–3 組具體的輸入輸出範例；先寫測試再用失敗結果迭代；interview pattern 讓 Claude 先發問；互相影響的問題一次講完，彼此獨立的問題逐一處理。</li>
+<li><b>3.6 CI/CD：</b><code>-p</code>／<code>--print</code> 非互動模式（沒有它會卡在等輸入）；<code>--output-format json</code>＋<code>--json-schema</code> 產生可貼成 inline comment 的結構化結果。重跑時附上先前的 findings，只報新的或仍未解決的問題。產生程式的同一個 session 不適合審自己的程式。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>不存在的功能會被包裝成選項：<code>CLAUDE_HEADLESS=true</code>、<code>--batch</code>、<code>.claude/config.json</code> 的 commands 陣列。看到不熟的旗標或設定檔，先懷疑它是假的。</div>
+<div class="quiz">
+<p class="q">Q1（S2）：新進工程師反映 Claude Code 不遵守團隊的 API 命名規範，其他資深成員都正常。規範目前寫在資深成員各自的 <code>~/.claude/CLAUDE.md</code>。最該做什麼？<br>A. 請新人也把規範複製到自己的 <code>~/.claude/CLAUDE.md</code><br>B. 把規範移到專案層 CLAUDE.md（或用 @import 引入規範檔）並進版控<br>C. 做一個 /naming skill，請大家每次寫 API 前叫用<br>D. 用 <code>/compact</code> 清掉新人 session 的雜訊</p>
+<details><summary>看答案與解析</summary>
+<p><b>B。</b>使用者層設定不會分享（TS 3.1）。A 能暫時解決，但會持續發生漂移；C 的 skill 是按需叫用，不保證每次都套用；D 與設定階層無關。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">Q2（S2）：monorepo 中 12 個服務各有 <code>migrations/*.sql</code>，要求所有 migration 都遵守同一套寫法，而且不想在編輯其他檔案時佔用 context。最合適？<br>A. 在根目錄 CLAUDE.md 加一節「Migration 規範」<br>B. 在 12 個 migrations 目錄各放一份 CLAUDE.md<br>C. 建 <code>.claude/rules/migrations.md</code>，frontmatter 設 <code>paths: ["**/migrations/*.sql"]</code><br>D. 做一個 skill，設 <code>context: fork</code></p>
+<details><summary>看答案與解析</summary>
+<p><b>C。</b>跨目錄的同類檔案用 glob 條件載入，只在編輯符合的檔案時生效（TS 3.3）。A 永遠載入，浪費 context；B 有 12 份要同步維護；D 要手動叫用，而且 fork 是用來隔離輸出，不是用來套用規範。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">Q3（S5）：CI 要讓 Claude Code 審 PR，結果要由腳本解析後貼成 inline comments。哪個指令組合正確？<br>A. <code>claude -p "review this PR" --output-format json --json-schema review.json</code><br>B. <code>claude --batch "review this PR" &gt; out.json</code><br>C. <code>CLAUDE_HEADLESS=true claude "review this PR"</code>，再用 regex 擷取 JSON<br>D. <code>claude "review this PR" &lt; /dev/null</code>，並在 prompt 要求輸出 JSON</p>
+<details><summary>看答案與解析</summary>
+<p><b>A。</b><code>-p</code> 是非互動模式，<code>--output-format json</code>＋<code>--json-schema</code> 強制輸出結構（TS 3.6）。<code>--batch</code> 與 <code>CLAUDE_HEADLESS</code> 都不存在；把 stdin 導向 /dev/null 是 Unix 繞道，不是官方的非互動方式，用 prompt 要求 JSON 也無法保證格式。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 3</label><textarea data-note-id="ccarf-d3" placeholder="..."></textarea><div class="saved"></div></div>
+
+<!-- ============ D4 ============ -->
+<h2 class="domain" id="d4">Domain 4 · Prompt Engineering &amp; Structured Output <span class="weight">20%</span></h2>
+<div class="summary"><b>重點摘要：</b>寫明確的類別判準，不要只說「保守一點」；格式不一致或案例模稜兩可時，few-shot 最有效；最可靠的結構化輸出是 tool_use＋JSON schema（消除語法錯誤，但不消除語意錯誤）；資料可能不存在的欄位設為 nullable，避免模型捏造；重試只對格式錯誤有效；batch API 省 50% 但最長 24 小時；用獨立的 instance 做審查，大型審查拆成多個 pass。</div>
+<details class="detail"><summary>📖 細節展開（TS 4.1–4.6）</summary>
+<ul>
+<li><b>4.1 明確判準：</b>「只有註解宣稱的行為與實際程式行為矛盾時才標記」勝過「檢查註解是否正確」。「只報高信心問題」無法提高精確度。某類 false positive 過高時先暫停該類，恢復開發者信任後再改善。</li>
+<li><b>4.2 Few-shot：</b>2–4 個針對模稜兩可情況的範例，並說明為什麼選這個而不選其他看似合理的選項；也用來示範輸出格式，以及如何處理結構各異的文件。</li>
+<li><b>4.3 tool_use＋schema：</b><code>auto</code> 可能回文字，<code>any</code> 一定會呼叫工具，強制指定則呼叫特定工具。required vs optional；enum 加 <code>"unclear"</code>，或用 <code>"other"</code>＋detail 欄位。schema 保證語法，但「明細加總 ≠ 總額」這類語意錯誤仍要另外驗證。</li>
+<li><b>4.4 驗證與重試：</b>重試時附原文件、失敗的抽取結果與具體的驗證錯誤。資訊根本不在文件裡（例如在另一份未提供的附件）時，重試無效。一起抽出 calculated_total 和 stated_total，再標記 conflict_detected。用 detected_pattern 欄位分析開發者忽略的模式。</li>
+<li><b>4.5 Batch：</b>Message Batches API 省 50%、最長 24 小時、無延遲 SLA、不支援單一請求內的多輪工具呼叫，用 custom_id 對應結果。阻塞流程（pre-merge）用同步呼叫；夜間報表用 batch。失敗的只依 custom_id 重送；大量送出前先在樣本上調好 prompt。</li>
+<li><b>4.6 多 instance 審查：</b>同一個 session 審自己產出的程式效果差；用獨立的 instance 審查。大型 PR 拆成逐檔 pass＋跨檔整合 pass，避免注意力被稀釋。</li>
+</ul>
+</details>
+<div class="trap"><b>常見陷阱：</b>「把 schema 欄位都設成 required 以確保完整」會逼模型捏造值；「換更大 context 的模型」解決不了注意力稀釋；「三次獨立審查取多數決」會壓掉只被抓到一次的真問題。</div>
+<div class="quiz">
+<p class="q">Q1（S6）：發票抽取 schema 中 <code>po_number</code> 是 required。約 15% 的發票沒有 PO 號碼，這些發票的抽取結果卻常出現看似合理、實際上是捏造的 PO 號碼。最直接的修正？<br>A. prompt 加「絕對不要捏造 PO 號碼」<br>B. 把 <code>po_number</code> 改成 optional／nullable<br>C. 驗證失敗就重試，直到 PO 號碼格式正確<br>D. 改用更大的模型</p>
+<details><summary>看答案與解析</summary>
+<p><b>B。</b>required 欄位會迫使模型填值，資料可能不存在時應設為 nullable（TS 4.3）。A 是機率性指示，且與 schema 的要求衝突；C 格式正確不代表內容真實，資訊不存在時重試也無效（TS 4.4）；D 沒有處理根因。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">Q2（S5）：自動 code review 的「註解不正確」類別 false positive 很高，開發者開始連「安全漏洞」類的發現也一併忽略。短期內最好的處置？<br>A. 在 prompt 加「只回報你非常有把握的問題」<br>B. 暫時停用「註解不正確」類別以恢復信任，同時改寫該類的明確判準（例如只在註解宣稱的行為與程式實際行為矛盾時才標記）<br>C. 要求模型對每個發現附上 1–10 的信心分數，低於 8 不顯示<br>D. 改用 batch API 降低成本，讓開發者自己篩選</p>
+<details><summary>看答案與解析</summary>
+<p><b>B。</b>官方技巧：暫停高 false positive 的類別以恢復信任，並用具體判準取代模糊指示（TS 4.1）。A、C 都是信心過濾，官方明說無法提升精確度；D 與問題無關。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">Q3（S6）：抽取的驗證迴圈中，有一類合約每次重試都失敗：schema 要求的「付款條件」只寫在合約所附、但沒有提供給系統的附件裡。應該？<br>A. 把重試次數從 3 提高到 10<br>B. 重試時附上更詳細的驗證錯誤訊息<br>C. 辨識為來源中缺少資訊、停止重試，將欄位設為 null 並標記需要附件或人工處理<br>D. 改用 tool_choice: "any" 強制輸出</p>
+<details><summary>看答案與解析</summary>
+<p><b>C。</b>retry-with-feedback 對格式或結構錯誤有效，資訊不在提供的文件中時無效（TS 4.4）。A、B 都是繼續重試；D 只能確保有輸出，無法生出不存在的資料。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 4</label><textarea data-note-id="ccarf-d4" placeholder="..."></textarea><div class="saved"></div></div>
+
+<!-- ============ D5 ============ -->
 <h2 class="domain" id="d5">Domain 5 · Context Management &amp; Reliability <span class="weight">15%</span></h2>
-<div class="summary"><b>重點摘要：</b>權重最輕但滲透最廣（4/6情境的主要領域）。核心是長文件/多輪對話/多agent交接時怎麼維持context準確性，以及錯誤處理、human-in-the-loop、self-evaluation的可靠性設計。</div>
-<details class="detail"><summary>📖 細節展開</summary>
+<div class="summary"><b>重點摘要：</b>交易事實抽成常駐的 case facts 區塊，不要放進會被摘要的歷史；把冗長的工具輸出裁成相關欄位；關鍵摘要放開頭，降低 lost-in-the-middle。升級判準要明確：客戶要求真人、政策沒涵蓋或有歧義、無法推進；不依情緒或自報信心。錯誤傳遞要結構化，也要區分「存取失敗」與「正常的空結果」。長時間探索用 scratchpad 與 subagent。整體準確率會掩蓋分段的問題，要分層抽樣。綜整時保留 claim-source 對應與日期。</div>
+<details class="detail"><summary>📖 細節展開（TS 5.1–5.6）</summary>
 <ul>
-<li><b>長context管理：</b>多步驟任務中context會不斷累積,要知道何時該摘要/裁剪,避免早期資訊被稀釋或矛盾資訊混入。</li>
-<li><b>多agent交接：</b>coordinator傳給subagent的context要完整但精簡（同Domain 1的交接概念，但這裡的視角是「可靠性」而非「架構設計」）。</li>
-<li><b>升級與人機協作：</b>agent什麼時候該escalate_to_human而不是硬撐著自己做決定——信心不足、資料矛盾、超出授權範圍時都該升級。</li>
-<li><b>Self-evaluation：</b>讓agent在完成任務後自我檢查結果是否合理（例如退款金額是否超過訂單金額）,這是降低錯誤外流的一層防線，但不能取代人工複核高風險操作。</li>
+<li><b>5.1 長對話：</b>漸進式摘要會把金額、日期、客戶的期待壓成模糊描述。把訂單號、金額、狀態抽到常駐的事實區塊；工具回 40 個欄位只留 5 個相關的；上游 agent 回結構化重點，不要回冗長的推理過程。</li>
+<li><b>5.2 升級：</b>客戶明確要求真人 → 立刻轉，不先調查。客戶有情緒但問題在能力範圍內 → 先表達理解並提出解決方案，客戶再次要求才轉。政策沒涵蓋（例如比價政策只講自家網站）→ 升級。查到多個同名客戶 → 要求補充識別資訊，不靠推測挑一個。</li>
+<li><b>5.3 錯誤傳遞：</b>回報失敗類型、嘗試過的查詢、部分結果與替代做法；暫時性錯誤先在本地恢復。反模式：把失敗包裝成成功的空結果，或因單一失敗就終止整個流程。綜整時標註哪些主題因來源不可用而有缺口。</li>
+<li><b>5.4 大型 codebase：</b>長 session 會退化（開始講「典型模式」而不是先前找到的具體類別）。用 scratchpad 檔記錄發現；用 subagent 隔離探索；分階段先摘要再進入下一階段；crash recovery 用 manifest；用 <code>/compact</code> 壓縮。</li>
+<li><b>5.5 人工審查與校準：</b>97% 的整體準確率可能藏著某類文件或欄位很差。對高信心結果做分層隨機抽樣；用有標註的驗證集校準欄位層級的信心分數；先按文件類型與欄位驗證，再決定是否減少人工審查。</li>
+<li><b>5.6 出處：</b>subagent 輸出 claim、來源、摘錄、日期；兩個可信來源數據衝突時並列標註，不要擅自挑一個；有日期才能分辨是時間差異還是真正矛盾；財務資料用表格、新聞用散文，依內容類型呈現。</li>
 </ul>
 </details>
-<div class="trap"><b>常見陷阱：</b>容易被當成「不重要」的領域（權重最低），但因為滲透進4個情境，實際上出題機會不低，不要跳過。</div>
+<div class="trap"><b>常見陷阱：</b>「情緒分析超過閾值就升級」「模型自報信心低於 X 就轉人工」幾乎永遠是錯的；「整體準確率 97% 所以全面自動化」也是錯的。</div>
 <div class="quiz">
-<p class="q">情境測驗（對應S3）：多agent研究系統裡，「分析文件」subagent回傳的結論跟「搜尋網路」subagent的資料有矛盾。Coordinator該怎麼處理？</p>
+<p class="q">Q1（S1）：一段 40 回合的客服對話後，agent 把客人一開始說的「兩筆訂單、各退 $82.50 與 $140」講成「約 $200 的退款」。系統每 10 回合會把歷史摘要一次。最佳修正？<br>A. 把摘要頻率改成每 20 回合<br>B. 把訂單號、金額、狀態抽成常駐的 case facts 區塊，每次請求都附上，不放進摘要的歷史<br>C. 改用更大 context window 的模型，完全不摘要<br>D. 在摘要 prompt 加「請保留數字」</p>
 <details><summary>看答案與解析</summary>
-<p><b>答案：</b>Coordinator不該自行挑一個當「正確答案」硬寫進報告，而是應該標記這個矛盾、可能觸發再次確認（要求其中一個subagent補充來源或重新查核），或在最終報告中誠實呈現矛盾並建議人工複核，而不是掩蓋不確定性。</p>
+<p><b>B。</b>交易事實獨立存放並常駐 context（TS 5.1）。A 只是延後問題；C 長 context 仍有 lost-in-the-middle 問題，成本也高；D 是機率性指示，數字仍可能被改寫。</p>
 </details>
 </div>
-<div class="notes"><label>📝 我的筆記 — Domain 5</label><textarea data-note-id="d5" placeholder="..."></textarea><div class="saved"></div></div>
+<div class="quiz">
+<p class="q">Q2（S6）：發票抽取上線 3 個月，整體欄位準確率 97%。主管想取消所有人工抽查。你應該先做什麼？<br>A. 同意，97% 已高於目標<br>B. 依文件類型與欄位分層分析準確率，並對高信心結果持續做分層隨機抽樣，確認沒有表現很差的分段後再減少審查<br>C. 請模型對每份文件自評整體信心，高於 0.9 的就免審<br>D. 改成只審最近一週的文件</p>
+<details><summary>看答案與解析</summary>
+<p><b>B。</b>整體指標會掩蓋特定文件類型或欄位的弱點（TS 5.5）。A 忽略分段風險；C 用的是未經校準的整份文件自評，官方的做法是用有標註的資料校準欄位層級的信心；D 不是分層抽樣，會漏掉某些類型。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">Q3（S3）：兩個可信來源對「2025 年某市場規模」給出不同數字（$4.2B vs $5.1B），一份是 2025 年初的預估，一份是 2026 年的實際統計。綜整報告應該？<br>A. 取平均值 $4.65B<br>B. 採用較新的那個，另一個刪除<br>C. 兩個數字都列出，標註各自的來源與發布或統計日期，並說明一個是預估、一個是實際值<br>D. 交由 synthesis agent 依可信度自行判斷</p>
+<details><summary>看答案與解析</summary>
+<p><b>C。</b>衝突要並列並保留出處；日期讓讀者看出這是時間或方法上的差異，而不是矛盾（TS 5.6）。A、B、D 都是擅自取捨，丟失了出處與脈絡。</p>
+</details>
+</div>
+<div class="notes"><label>📝 我的筆記 — Domain 5</label><textarea data-note-id="ccarf-d5" placeholder="..."></textarea><div class="saved"></div></div>
 
 </div>
-<footer>CCAR-F · 考綱版本 v1.0（2026年7月起生效，官方未公告12/7起有變更）· 內容整理自官方Skilljar課程大綱與Anthropic考試指南</footer>
+<footer>CCAR-F · 依官方 Exam Guide v1.1（2026-11；30 個 task statement 與 v1.0 相同）整理 · 練習題為自編 · 更新 2026-12-08</footer>
 <script src="../assets/notes.js"></script>
 </body>
 </html>

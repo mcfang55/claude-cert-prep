@@ -10,31 +10,38 @@
 <header class="top"><div class="wrap"><a href="index.html">Claude Cert Prep</a><span style="color:var(--muted);font-size:13px">Jay Fang</span></div></header>
 <div class="wrap">
   <h1>Claude 認證備考基地</h1>
-  <p style="color:var(--muted)">兩張證照、一個月+一個月的節奏。每頁都有目錄、重點摘要、細節展開、情境測驗，以及可以隨手記筆記的欄位（存在這台裝置瀏覽器裡）。</p>
+  <p style="color:var(--muted)">三張證照依序考。每頁有目錄、重點摘要、細節展開、每個 Domain 3 題情境測驗，以及隨手記的筆記欄（存在這台裝置的瀏覽器裡）。Domain 編號與官方 Exam Guide 一致。</p>
 
   <table class="progress-table">
-    <tr><th>證照</th><th>目標</th><th>狀態</th></tr>
-    <tr><td><a href="ccao-f/index.html" style="color:var(--accent)">CCAO-F — Claude Certified Associate, Foundations</a></td><td>1 個月內考</td><td class="badge-todo">準備中</td></tr>
-    <tr><td><a href="ccar-f/index.html" style="color:var(--accent)">CCAR-F — Claude Certified Architect, Foundations</a></td><td>緊接著下個月考</td><td class="badge-todo">排隊中</td></tr>
+    <tr><th>證照</th><th>考試日</th><th>備考期間</th></tr>
+    <tr><td><a href="ccao-f/index.html" style="color:var(--accent)">CCAO-F — Associate, Foundations</a></td><td>2027-01-18</td><td>12/08 – 01/17</td></tr>
+    <tr><td><a href="ccar-f/index.html" style="color:var(--accent)">CCAR-F — Architect, Foundations</a></td><td>2027-02-15</td><td>01/19 – 02/14</td></tr>
+    <tr><td><a href="ccar-p/index.html" style="color:var(--accent)">CCAR-P — Architect, Professional</a></td><td>2027-03-19</td><td>02/16 – 03/18</td></tr>
   </table>
 
   <a class="card" href="ccao-f/index.html">
-    <h3>CCAO-F · Associate Foundations</h3>
-    <p>70題（60計分）／120分鐘／720分過關／六大領域：Output Evaluation 20%、Workflow Design 18%、Responsible Use 17%、Task &amp; Prompting 15%、Capability/Model/Context 15%、Configuration 15%。考判斷力，不考背誦。</p>
+    <h3>CCAO-F · Associate Foundations（v1.1，12/7 生效）</h3>
+    <p>70 題（60 計分）／120 分鐘／720 過。D1 Task Definition &amp; Prompting 15%、D2 Output Evaluation 20%、D3 Capability/Model/Context 15%、D4 Workflow Design 18%、D5 Configuration &amp; Knowledge 15%、D6 Responsible Use &amp; Governance 17%。考業務情境判斷，不考數字。</p>
   </a>
 
   <a class="card" href="ccar-f/index.html">
-    <h3>CCAR-F · Architect Foundations</h3>
-    <p>60題／120分鐘／720分過關／4個情境（從6個題庫隨機抽）／五大領域：Agentic Architecture 27%、Claude Code 20%、Prompt Engineering 20%、Tool Design/MCP 18%、Context Management 15%。考 Claude Agent SDK、Claude Code、API、MCP 的實戰判斷。</p>
+    <h3>CCAR-F · Architect Foundations（v1.1）</h3>
+    <p>60 題／120 分鐘／720 過／6 個情境抽 4 個。D1 Agentic Architecture 27%、D2 Tool Design &amp; MCP 18%、D3 Claude Code Config 20%、D4 Prompt Eng &amp; Structured Output 20%、D5 Context &amp; Reliability 15%。</p>
+  </a>
+
+  <a class="card" href="ccar-p/index.html">
+    <h3>CCAR-P · Architect Professional（v1.1，12/7 生效）</h3>
+    <p>70 題（60 計分）／120 分鐘／720 過。D1 Solution Design 18%、D2 Models/Prompting/Context 13%、D3 Integration 21%、D4 Evaluation 17%、D5 Governance &amp; Risk 16%、D6 Stakeholder &amp; Lifecycle 7%、D7 Developer Productivity 8%。題目附 log、trace、ADR 等資料要你判讀。</p>
   </a>
 
   <h2 class="domain" style="border-top:none;margin-top:36px">怎麼用這個網站</h2>
   <ul>
-    <li>每天早上 7:30 我會把當天該讀的段落＋3-5題情境測驗推到 Discord #sap-ai，你可以直接在 Discord 上回答，或是點進對應頁面細讀。</li>
-    <li>每個領域區塊：<b>🔑 重點摘要</b>先看懂結論，<b>📖 細節展開</b>需要再點開，<b>📝 我的筆記</b>隨手記、自動存在瀏覽器（同一台裝置下次開仍在，但換裝置不會同步——想永久保留就直接跟我說,我幫你寫進頁面內容並 commit）。</li>
-    <li>每個領域最後有情境測驗，答案預設收起來，自己先作答再點開核對。</li>
+    <li>每天 07:30 Discord #claude-cert 推送當日考點、行動與 1 題情境題；晚上在頻道回答、追問或說「考我 N 題」。</li>
+    <li>進度與知識卡在 Obsidian <code>📚 學習筆記/Claude認證/</code>，考綱地圖的勾選數就是進度；完整模擬考也在那裡（<code>50_模擬考/</code>）。</li>
+    <li>頁面筆記欄只存在這台裝置；要永久保留的，在 Discord 說「存」寫進 Obsidian。</li>
+    <li>練習題為自編，非官方題庫；官方樣題在各 Exam Guide 中。</li>
   </ul>
 </div>
-<footer>最後更新：持續更新中 · 內容依官方 Skilljar 課程大綱與最新考綱整理</footer>
+<footer>更新 2026-12-08 · 依三份官方 Exam Guide v1.1 整理</footer>
 </body>
 </html>
