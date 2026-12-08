@@ -11,6 +11,7 @@
 <div class="wrap">
 <h1>CCAO-F · Claude Certified Associate, Foundations</h1>
 <div class="summary"><b>考試速覽：</b>70題（60計分＋10不計分不公開）／120分鐘／量尺720/1000過關／$99／Pearson VUE 監考／考判斷力不考背誦，官方明講不考 pricing、context window 大小這類硬數字。</div>
+<div class="trap"><b>⚠️ 這份筆記的侵限：</b>內容是我根據課程大綱＋官方考綱整理的概念框架，不是逐字照抄Skilljar影片（我沒有你的帳號權限看影片）。真正的深度要靠你看完每個模組後，把影片裡講的具體框架/案例/官方用詞回報給我，我才能把筆記從「方向對」補強到「考試等級」。沒有這個回報循環，光看這頁不足以保證通過。</div>
 
 <nav class="toc">
 <h2>目錄</h2>
@@ -55,6 +56,18 @@
 </details>
 </div>
 
+<div class="quiz">
+<p class="q">情境測驗（多選,選2項）：Claude幫你分析一份100頁年報,摘要出3個「值得注意的風險」,每項都附頁碼引用。你核對後發現其中2個頁碼的內容跟摘要描述不一致（第三個是對的）。你該怎麼做？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>①不要只修正那兩個錯誤引用就結案——這是信號顯示整份輸出的可靠度有問題，應該重新全文核對所有論點和引用，不能假設「只有被抓到的這兩個有問題」。②把這份輸出升級為需要人工更細複核的等級，而不是直接拿已更正的版本發給客戶。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">情境測驗：你要把Claude產出的決策摘要發給高階主管，手上有兩個版本——一份用條列式、簡短有力但省略了一個次要但真實存在的風險因子；另一份用長篇論述、完整但冗長。你該怎麼處理，而不是單純二選一？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>先確保「完整性」不被「格式」犧牲——把條列版本漏掉的風險因子補回去，再精簡格式，而不是直接選條列版發出去。給高階主管的格式偏好（精簡、重點前置）不能凌駕於內容正確與完整之上，這正是本領域「依受眾調整格式」和「評估完整性」兩個考點同時出現的典型陷阱。</p>
+</details>
+</div>
 <div class="notes">
 <label>📝 我的筆記 — Domain 1</label>
 <textarea data-note-id="d1" placeholder="寫下你看完 Evaluating & Validating 課程後的理解、疑問、自己的案例..."></textarea>
@@ -80,6 +93,18 @@
 </details>
 </div>
 
+<div class="quiz">
+<p class="q">情境測驗：你的部門主管看完Claude幫忙做的流程分析後說「這很棒,我們把整個審核流程都交給它吧,這樣可以裁掉審核這個職位」。你該怎麼回應？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>要誠實說明限制——Claude能加速分析和草擬，但審核流程若涉及最終當責（例如核准放款、人事決定），通常需要保留人在環節做最終判斷和承擔責任；過度承諾「全自動取代」是溝通Claude價值與限制時最常見的陷阱,正確做法是具體講清楚哪些子步驟可以交給它、哪個決策節點必須留給人。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">情境測驗：某流程目前是「員工填表→主管簽核→送進ERP」。有人提議「在填表前加一個Claude步驟幫忙檢查格式」。這算是好的workflow integration嗎？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>這是「加裝AI」而非「重新設計流程」的典型案例——效益有限。更好的整合會重新思考整個流程的分工：例如讓Claude在填表階段就引導員工輸入正確欄位、自動產出摘要給主管用於快速簽核判斷、甚至先行標記異常案件供主管優先處理，而不是單純加一個檢查步驟在舊流程前面。</p>
+</details>
+</div>
 <div class="notes">
 <label>📝 我的筆記 — Domain 2</label>
 <textarea data-note-id="d2" placeholder="..."></textarea>
@@ -105,6 +130,18 @@
 </details>
 </div>
 
+<div class="quiz">
+<p class="q">情境測驗（多選,選2項）：同事問你能不能把Claude用來「幫忙寫一份內部報告，順便把裡面幾個對公司不利的數字調整得好看一點再給主管看」。你該怎麼反應？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>①這是倫理界線問題——用Claude來造假/美化數字誤導主管決策是不適當使用，應該拒絕這樣的請求。②如果公司有AI使用政策,這種情況通常也違反誠實報告的治理原則,應該提醒同事走正常的報告流程,而不是用工具掩蓋真實數字。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">情境測驗：你發現公司沒有明文規定「能不能把內部會議錄音逐字稿丟給Claude整理成摘要」。會議裡討論到還沒公開的併購計畫。你該怎麼做？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>沒有明文規定不等於預設可以——未公開的併購計畫屬於高敏感商業機密，應該先找資安/法遵或主管確認是否允許、是否要用公司核准的企業版AI工具（有資料保護合約保障），而不是自己判斷「沒禁止就可以用」就直接上傳到一般工具。</p>
+</details>
+</div>
 <div class="notes">
 <label>📝 我的筆記 — Domain 3</label>
 <textarea data-note-id="d3" placeholder="..."></textarea>
@@ -130,6 +167,18 @@
 </details>
 </div>
 
+<div class="quiz">
+<p class="q">情境測驗：你請Claude「比較這三個供應商方案」,結果輸出只列了優點沒列缺點,而你其實想要的是能直接拿去跟主管做決策的比較表。問題出在哪一種病因,怎麼修？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>病因是指令模糊＋缺限制條件——沒講清楚要「優缺點都列」、沒指定輸出格式（表格）、沒講這是要給誰用（決策用途）。修正：補上「請用表格列出每個方案的優點、缺點、成本、風險,格式要能直接放進給主管的簡報」。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">情境測驗：你用同一句prompt在不同天問Claude「這份文件有沒有問題」,兩次給的答案深度差很多，一次很仔細一次很表面。這該怎麼解讀和應對？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>這類情況考的是「診斷策略錯誤」——與其重複丟同一句模糊問題期待運氣好,應該把任務拆解成具體檢查項目（事實正確性/邏輯一致性/格式完整性/遺漏項目各自檢查一次），用結構化的多步驟指令取代單句籠統問法，讓結果可重複、不靠運氣。</p>
+</details>
+</div>
 <div class="notes">
 <label>📝 我的筆記 — Domain 4</label>
 <textarea data-note-id="d4" placeholder="..."></textarea>
@@ -155,6 +204,18 @@
 </details>
 </div>
 
+<div class="quiz">
+<p class="q">情境測驗：你要Claude一次性地把一份長報告翻譯潤飾,這是單次、不會重複的任務,但文件本身很長很複雜。該開Project還是直接在Chat裡處理？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>直接在Chat裡處理。Project的價值在於「重複性任務需要持久化設定」，單次性任務即使複雜，也不需要建立長期配置——這題考的是別把Project當成「複雜任務都要用」的工具，判斷標準是重複性/持久化需求，不是任務的複雜度。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">情境測驗：你在一個已經進行了很長、涵蓋多個不相關主題的對話裡，接著問一個全新、不相關的財務問題，Claude的回答開始出現跟之前話題混在一起的奇怪推論。你該怎麼處理？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>開新對話，而不是在原對話裡繼續追問或要求它「忘記前面」。Context混雜導致輸出品質下降是典型「該重啟session」的訊號，而不是該靠更長的prompt去矯正——這正是Domain 5考的context管理判斷力。</p>
+</details>
+</div>
 <div class="notes">
 <label>📝 我的筆記 — Domain 5</label>
 <textarea data-note-id="d5" placeholder="..."></textarea>
@@ -180,6 +241,18 @@
 </details>
 </div>
 
+<div class="quiz">
+<p class="q">情境測驗：你寫的custom instructions裡有一條「請用專業的語氣回答」，結果不同同事用起來語氣還是差很多。問題出在哪？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>「專業的語氣」太抽象不可執行——好的instructions要具體到可操作，例如「用第三人稱、避免口語化用詞、每段不超過3句、數字一律用阿拉伯數字」。這題考的是instructions撰寫品質本身，不是知識庫或memory層的問題。</p>
+</details>
+</div>
+<div class="quiz">
+<p class="q">情境測驗（多選,選2項）：Project最近的回答開始出現跟三個月前你曾經糾正過的錯誤一樣的錯誤，好像「學不會」。可能的原因是什麼？</p>
+<details><summary>看答案與解析</summary>
+<p><b>答案：</b>①如果你當時只是在對話裡口頭糾正、沒有把正確規則寫進instructions或知識庫，那個糾正本來就不會持久化，下次新對話自然會重犯。②如果知識庫裡還留著舊的、錯誤示範的文件版本沒清掉，Claude可能還是會參考到它。兩者都指向「配置沒有真正持久化更新」，不是模型本身學不會。</p>
+</details>
+</div>
 <div class="notes">
 <label>📝 我的筆記 — Domain 6</label>
 <textarea data-note-id="d6" placeholder="..."></textarea>
